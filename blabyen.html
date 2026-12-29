@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Designforslag for Blåbyen Byggservice</title>
+<meta name="description" content="Uoffisielt designforslag til nettside for Blåbyen Byggservice AS på Sortland, laget av Mikkel Jøssang.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+/* Palett: byens blåfarger, hvite lister og nyskåret tre */
+:root{--maling:#1f5fbf;--natt:#0b2552;--ink:#0a1f42;--soft:#40557c;--hvit:#fff;--tre:#f2b75f;--tre2:#c98534;--rule:#c4d6ee}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--hvit);color:var(--ink);color-scheme:light;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}section{padding-block:clamp(52px,7.4vw,96px)}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}ul{padding:0;list-style:none}a{color:inherit;text-underline-offset:4px}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,serif;font-weight:700;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:26px}p{max-width:62ch;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 22px;border:0;border-radius:4px;background:var(--tre);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:#ffcb7d}
+:focus-visible{outline:3px solid var(--tre2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.merke{position:sticky;top:0;z-index:5;background:var(--tre);font-size:15px;line-height:1.35;font-weight:500}.merke .w{padding-block:9px}
+header{background:linear-gradient(#7dbbf3,#e3f3ff 78%);position:relative}
+nav{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center;padding-block:14px;font-weight:700}
+nav b{margin-right:auto;font:700 24px/1.2 "Zilla Slab",Rockwell,serif}nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}nav a:hover{text-decoration:underline}
+.topp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px clamp(28px,5vw,72px);align-items:end;padding-block:clamp(22px,4vw,52px) 22px}
+h1{font-size:clamp(38px,5.6vw,62px)}.topp p{font-size:19px;margin-bottom:20px}
+.gate{display:block;width:100%;height:clamp(300px,42vw,560px)}
+.mal{background:var(--maling);color:#fff;transition:background .35s}.mal .w{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;padding-block:16px}
+.mal fieldset{border:0;margin:0;padding:0;display:contents}.mal legend{float:left;font-weight:700;font-size:18px;margin-right:auto;padding:0}
+.farger{display:flex;gap:12px}.farger label{position:relative;width:46px;height:46px}.farger input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.farger span{display:block;height:100%;border-radius:4px;border:3px solid #fff}.farger input:checked+span{box-shadow:0 0 0 4px var(--tre)}.farger input:focus-visible+span{outline:3px solid #fff;outline-offset:6px}
+.mal output{font-weight:500;min-width:8em}
+#malt{transition:fill .35s}
+@media(max-width:680px){.topp{grid-template-columns:minmax(0,1fr)}nav b{flex-basis:100%}nav{gap:0 20px}}
+</style>
+<div class="merke"><div class="w">Uoffisielt designforslag av <a href="https://mikkeljossang-cpu.github.io/">Mikkel Jøssang</a>. Dette er ikke nettsiden til Blåbyen Byggservice AS.</div></div>
+<header>
+  <div class="w">
+    <nav aria-label="Hovedmeny"><b>Blåbyen Byggservice</b><a href="#tjenester">Tjenester</a><a href="#jobber">Jobber</a><a href="#om">Om</a><a href="#kontakt">Kontakt</a></nav>
+    <div class="topp"><h1>Snekkerarbeid, tilbygg og restaurering på Sortland</h1><div><p>Et lite byggfirma i Blåbyen siden 2015. Fortell hva du vil ha gjort, så er forespørselen klar på et minutt.</p><a class="btn" href="#kontakt">Beskriv jobben din</a></div></div>
+  </div>
+  <svg class="gate" id="gate" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tegning av en gate med blå trehus foran sundet, brua og snødekte fjell. Ett hus er under bygging, med synlig reisverk."></svg>
+  <div class="mal"><div class="w"><fieldset><legend>Mal huset i midten</legend><div class="farger" id="farger"></div></fieldset><output id="fargenavn">Sundblå</output></div></div>
+</header>
+
+<main>
+<style>
+#tjenester .rad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,48px);border-top:6px solid var(--ink)}
+#tjenester .rad>div{padding:24px 28px 6px 0}#tjenester .rad>div+div{border-left:1px solid var(--rule);padding-left:28px}
+#tjenester h3{font-size:clamp(28px,3vw,36px);margin-bottom:10px}
+@media(max-width:760px){#tjenester .rad{grid-template-columns:minmax(0,1fr)}#tjenester .rad>div,#tjenester .rad>div+div{border-left:0;padding:20px 0;border-bottom:1px solid var(--rule)}}
+</style>
+<section id="tjenester"><div class="w">
+  <h2>Dette kan du få hjelp med</h2>
+  <div class="rad">
+    <div><h3>Snekkerarbeid</h3><p>Terrasser, bad og andre jobber inne og ute.</p></div>
+    <div><h3>Tilbygg</h3><p>Mer plass i huset du allerede bor i.</p></div>
+    <div><h3>Restaurering</h3><p>Eldre hus som skal settes i stand og stå i mange år til.</p></div>
+  </div>
+</div></section>
+
+<style>
+#jobber{background:var(--natt);color:#fff}
+#jobber .hode{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:end;margin-bottom:clamp(26px,4vw,44px)}#jobber .hode p{color:#bcd3f3;max-width:44ch}
+.jobber{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(24px,3vw,40px)}
+.jobber li:first-child{grid-row:span 2;display:flex;flex-direction:column}.jobber svg{display:block;width:100%;height:auto;border-radius:4px}.jobber li:first-child svg{flex:1;min-height:0}
+.jobber h3{margin-top:16px}.jobber p{margin-top:4px;color:#dce9fb}.jobber small{display:block;margin-top:6px;font-size:15px;color:#a9c4ea}
+@media(max-width:760px){.jobber{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="jobber"><div class="w">
+  <div class="hode"><h2>Tidligere jobber</h2><p>Tegningene er illustrasjoner. Her er det tenkt bilder fra de ekte byggene.</p></div>
+  <ul class="jobber">
+    <li><svg id="j1" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><h3>Enebolig på Strand</h3><p>De to gründerne og en lærling var i sluttfasen våren 2018.</p><small>Kilde: <a href="https://www.blv.no/de-startet-eget-for-a-fa-det-roligere-slik-ble-det-ikke/s/5-9-474525">Bladet Vesterålen</a></small></li>
+    <li><svg id="j2" viewBox="0 0 440 240" aria-hidden="true"></svg><h3>Bad i enebolig</h3><p>Totalrenovert i 2024, sammen med rørlegger og elektriker.</p><small>Kilde: offentlig boligannonse</small></li>
+    <li><svg id="j3" viewBox="0 0 440 240" aria-hidden="true"></svg><h3>Terrasse</h3><p>Bygget i 2024.</p><small>Kilde: offentlig boligannonse</small></li>
+  </ul>
+</div></section>
+
+<style>
+#om .to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,88px)}#om h2{margin-bottom:18px}#om p+p{margin-top:14px}
+@media(max-width:760px){#om .to{grid-template-columns:minmax(0,1fr)}}
+.omtale{background:#d9eafc}.omtale .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px clamp(28px,6vw,88px);align-items:center}
+.tom{border:2px dashed #5b83bd;border-radius:4px;padding:clamp(22px,3vw,36px);background:#fff}.tom b{font:700 24px/1.2 "Zilla Slab",Rockwell,serif;display:block;margin-bottom:8px}
+@media(max-width:760px){.omtale .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="om"><div class="w">
+  <div class="to">
+    <div><h2>To gründere og et lite firma</h2><p>Halvar Mikalsen og Elmar Fredriksen startet Blåbyen Byggservice i 2015. Firmaet har mellom én og fire ansatte og holder til i Heiveien på Sortland.</p></div>
+    <div><h2>Byen som ble malt blå</h2><p>I 1998 kom ideen om å male Sortland blå. Kunstneren Bjørn Elvenes så for seg sentrum som et tredimensjonalt maleri, og siden har mange bygninger fått hver sin blåtone.</p></div>
+  </div>
+</div></section>
+<section class="omtale"><div class="w"><h2>Hva kundene sier</h2><div class="tom"><b>Her er det plass til ekte omtaler</b><p>Jeg fant ingen offentlige omtaler av firmaet, så feltet står tomt til kundene selv har skrevet noe.</p></div></div></section>
+
+<style>
+#kontakt{background:var(--maling);color:#fff;transition:background .35s}
+#kontakt .to{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px clamp(28px,5vw,72px);margin-top:clamp(26px,4vw,44px)}
+form{display:grid;gap:22px}form fieldset{border:0;margin:0;padding:0}legend,form label.f{display:block;font-weight:700;margin-bottom:8px;padding:0}
+.valg{display:flex;flex-wrap:wrap;gap:10px}.valg label{position:relative}.valg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.valg span{display:flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid #fff;border-radius:4px;font-weight:700}.valg input:checked+span{background:#fff;color:var(--ink)}.valg input:focus-visible+span{outline:3px solid var(--tre);outline-offset:3px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form input[type=text],select,textarea{width:100%;min-height:48px;padding:11px 14px;border:0;border-radius:4px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:104px;resize:vertical;display:block}
+.lapp{background:var(--tre);color:var(--ink);border-radius:4px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px}.lapp h3{font-size:24px}.lapp p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;flex:1}.lapp .btn{background:var(--ink);color:#fff;align-self:start}.lapp .btn:hover{background:#173668}.lapp small{font-size:15px}
+.info{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 32px;margin-top:clamp(40px,5vw,64px);padding-top:22px;border-top:2px solid #ffffff80}.info dt{font-size:15px}.info dd{font-weight:700;font-size:20px}
+@media(max-width:760px){#kontakt .to,.info{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.par{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--natt);color:#dce9fb;font-size:15px;padding-block:28px}footer p{max-width:90ch}footer p+p{margin-top:8px}
+</style>
+<section id="kontakt"><div class="w">
+  <h2>Beskriv jobben din</h2>
+  <div class="to">
+    <form id="skjema">
+      <fieldset><legend>Hva gjelder det?</legend><div class="valg" id="typer"></div></fieldset>
+      <div class="par"><div><label class="f" for="sted">Hvor er jobben?</label><input id="sted" type="text" value="Sortland" autocomplete="off"></div>
+      <div><label class="f" for="naar">Når passer det?</label><select id="naar"><option value="Vi vil gjerne komme i gang så snart som mulig.">Så snart som mulig</option><option value="Det passer best i løpet av våren.">I løpet av våren</option><option value="Det passer best til sommeren.">Til sommeren</option><option value="Det haster ikke.">Det haster ikke</option></select></div></div>
+      <div><label class="f" for="mer">Fortell litt mer</label><textarea id="mer" placeholder="For eksempel størrelse, materialer eller hva som er der i dag"></textarea></div>
+    </form>
+    <div class="lapp"><h3>Meldingen din</h3><p id="melding" aria-live="polite"></p><button class="btn" id="kopi" type="button">Kopier meldingen</button><small>Demo: ingenting blir sendt herfra.</small></div>
+  </div>
+  <dl class="info"><div><dt>Telefon til firmaet</dt><dd>905 26 705</dd></div><div><dt>Adresse</dt><dd>Heiveien 4A, 8402 Sortland</dd></div><div><dt>Organisasjonsnummer</dt><dd>815 236 122</dd></div></dl>
+</div></section>
+</main>
+<footer><div class="w"><p>Designforslaget er laget av <a href="https://mikkeljossang-cpu.github.io/">Mikkel Jøssang</a> med hjelp av AI, uten oppdrag fra Blåbyen Byggservice AS. Tekstene om tjenestene er forslag.</p><p>Opplysninger om firmaet er hentet fra Proff, Bladet Vesterålen, vol.no og en offentlig boligannonse. Historien om byen er hentet fra <a href="https://nordnorge.com/en/artikkel/sortland-residents-have-painted-their-town-blue/">Nordnorge.com</a>.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- tegninger ---------- */
+const defs=`<defs><pattern id="bord" width="13" height="40" patternUnits="userSpaceOnUse"><path d="M0 0V40" stroke="#04163a" stroke-opacity=".26" stroke-width="2"/><path d="M2 0V40" stroke="#fff" stroke-opacity=".13" stroke-width="1.5"/></pattern>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f4ff"/><stop offset="1" stop-color="#8fbdea"/></linearGradient><linearGradient id="lys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffc764"/></linearGradient>
+<linearGradient id="vann" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c9fe0"/><stop offset="1" stop-color="#2f74c2"/></linearGradient></defs>`;
+const vindu=(x,y,w,h,l)=>`<rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${l?'lys':'glass'})"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h*.42}H${x+w}" stroke="#fff" stroke-width="4"/><path d="M${x-8} ${y+h+7}H${x+w+8}" stroke="#04163a" stroke-opacity=".3" stroke-width="4"/>`;
+const dor=(x,b,f='#fff')=>`<rect x="${x-6}" y="${b-92}" width="56" height="92" fill="#fff"/><rect x="${x}" y="${b-86}" width="44" height="86" fill="${f}"/><rect x="${x+9}" y="${b-76}" width="26" height="26" fill="url(#lys)"/><circle cx="${x+36}" cy="${b-38}" r="3" fill="#fff"/>`;
+/* gavlhus sett forfra: lys fra venstre, høyre halvdel i skygge */
+const hus=(x,b,w,h,r,f,inn='',id='')=>{const m=x+w/2,v=`M${x} ${b}V${b-h}L${m} ${b-h-r}L${x+w} ${b-h}V${b}Z`;
+ return`<path d="M${x+w} ${b}l46 0-46-44Z" fill="#0b2552" opacity=".16"/><path ${id?`id="${id}" style="fill:var(--maling)"`:`fill="${f}"`} d="${v}"/><path d="${v}" fill="url(#bord)"/><path d="M${m} ${b-h-r}L${x+w} ${b-h}V${b}H${m}Z" fill="#04163a" opacity=".14"/>
+ <path d="M${x+4} ${b}V${b-h}M${x+w-4} ${b}V${b-h}" stroke="#fff" stroke-width="8"/>${inn}<path d="M${x-20} ${b-h+15}L${m} ${b-h-r-4}L${x+w+20} ${b-h+15}" fill="none" stroke="#fff" stroke-width="12"/><path d="M${x-24} ${b-h+7}L${m} ${b-h-r-14}L${x+w+24} ${b-h+7}" fill="none" stroke="#132a55" stroke-width="11"/><path d="M${x-24} ${b-h+1}L${m} ${b-h-r-20}" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><rect x="${x-4}" y="${b-10}" width="${w+8}" height="10" fill="#5f7ba6"/>`};
+/* langhus sett fra siden */
+const lang=(x,b,w,h,t,f,inn='')=>`<path d="M${x+w} ${b}l40 0-40-34Z" fill="#0b2552" opacity=".16"/><rect x="${x}" y="${b-h}" width="${w}" height="${h}" fill="${f}"/><rect x="${x}" y="${b-h}" width="${w}" height="${h}" fill="url(#bord)"/><path d="M${x} ${b-h}H${x+w}v14H${x}Z" fill="#04163a" opacity=".22"/><path d="M${x+4} ${b}V${b-h}M${x+w-4} ${b}V${b-h}" stroke="#fff" stroke-width="8"/>${inn}<path d="M${x-16} ${b-h+4}L${x+8} ${b-h-t}H${x+w-8}L${x+w+16} ${b-h+4}Z" fill="#1c3a6e"/><path d="M${x+4} ${b-h-t+8}L${x+8} ${b-h-t}H${x+w-8}L${x+w-4} ${b-h-t+8}C${x+w*.7} ${b-h-t+26} ${x+w*.35} ${b-h-t+10} ${x+4} ${b-h-t+8}Z" fill="#fff"/><path d="M${x-16} ${b-h+4}H${x+w+16}" stroke="#fff" stroke-width="7"/><rect x="${x-4}" y="${b-10}" width="${w+8}" height="10" fill="#5f7ba6"/>`;
+/* hus under bygging */
+const reis=(x,b,w,h,r)=>{const m=x+w/2;let s='';for(let k=0;k<=8;k++){const u=x+w*k/8,top=b-h-r*(1-Math.abs(k-4)/4);s+=`M${u} ${b}V${top}`}
+ let p='';for(let k=0;k<6;k++)p+=`<rect x="${x+k*17}" y="${b-104}" width="15" height="104" fill="${k%2?'#3c82d6':'#4a8fe0'}"/>`;
+ return`<path d="M${x+w} ${b}l46 0-46-44Z" fill="#0b2552" opacity=".12"/><path d="${s}" stroke="#c98534" stroke-width="10"/><path d="${s}" stroke="#f2b75f" stroke-width="10" transform="translate(-2)"/><path d="M${x-5} ${b-h}H${x+w+5}M${x-5} ${b-h*.5}H${x+w+5}M${x-5} ${b-5}H${x+w+5}" stroke="#f7c676" stroke-width="11"/><path d="M${x-26} ${b-h+14}L${m} ${b-h-r-6}L${x+w+26} ${b-h+14}" fill="none" stroke="#f7c676" stroke-width="13"/><path d="M${m} ${b-h-r-6}L${x+w+26} ${b-h+14}" fill="none" stroke="#dc9a45" stroke-width="13"/>${p}
+ <path d="M${x+w+6} ${b}L${x+w-34} ${b-h-8}M${x+w+30} ${b}L${x+w-10} ${b-h-8}" stroke="#eef6ff" stroke-width="6"/><path d="${Array.from({length:9},(_,k)=>{const t=(k+.6)/9.4;return`M${x+w+6-40*t} ${b-(h+8)*t}h24`}).join('')}" stroke="#eef6ff" stroke-width="5"/>`};
+const fjell=`<path d="M0 250C70 206 110 170 168 118L206 84C222 74 232 92 250 108L330 178 398 128C416 114 430 118 446 134L560 232 690 150 748 104C764 90 780 94 794 110L880 190 968 124C986 112 1000 116 1016 132L1128 222 1230 142C1250 126 1266 134 1282 150L1440 262V420H0Z" fill="#8fb9e6"/><path d="M206 84C222 74 232 92 250 108L330 178 268 168 236 196 214 148 180 172 146 138 168 118ZM748 104C764 90 780 94 794 110L880 190 812 172 782 200 756 160 720 178 690 150ZM1230 142C1250 126 1266 134 1282 150L1366 210 1300 196 1268 222 1238 184 1196 200 1180 180ZM398 128C416 114 430 118 446 134L520 198 460 184 428 204 402 170 362 184 340 170ZM968 124C986 112 1000 116 1016 132L1086 188 1024 176 994 196 970 164 930 176 912 164Z" fill="#fff"/><path d="M250 108L330 178 398 128 446 134 560 232 480 260 380 220 300 250ZM794 110L880 190 968 124 900 250 820 230ZM1016 132L1128 222 1230 142 1140 270 1050 230Z" fill="#6e9fd6" opacity=".45"/><path d="M0 306C160 268 260 262 400 288S700 300 860 276 1200 262 1440 300V420H0Z" fill="#5a8ecb"/>`;
+const bru=`<path d="M560 350C700 270 860 262 980 300 1080 330 1160 346 1240 350" fill="none" stroke="#dcecff" stroke-width="9"/><path d="M640 312V372M716 288V374M800 274V376M884 276V376M966 296V374M1050 320V372M1130 338V370" stroke="#b7d3f4" stroke-width="8"/>`;
+$('gate').innerHTML=defs+fjell+`<rect y="340" width="1440" height="90" fill="url(#vann)"/><path d="M80 372h120M300 388h90M1240 376h130M470 366h60" stroke="#cfe6ff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`+bru
+ +`<path d="M0 420C240 396 460 412 720 408S1200 398 1440 414V560H0Z" fill="#cfe3f8"/>`
+ +lang(-40,498,210,92,58,'#2f6db8',vindu(20,424,40,42,1)+vindu(96,424,40,42))
+ +hus(196,506,176,132,92,'#0f3f8c',vindu(222,408,42,54)+vindu(304,408,42,54,1)+vindu(266,322,36,38))
+ +lang(404,500,196,98,62,'#6aa9e8',vindu(430,424,40,44)+vindu(534,424,40,44,1)+dor(480,490,'#0f3f8c'))
+ +lang(884,502,150,104,64,'#17617a',vindu(908,424,40,46,1)+vindu(972,424,40,46))
+ +reis(1076,508,196,146,98)
+ +lang(1316,500,220,96,60,'#4b8ad4',vindu(1346,424,42,44,1)+vindu(1410,424,42,44))
+ +hus(630,516,226,176,116,'',vindu(660,376,50,62)+vindu(776,376,50,62,1)+vindu(720,276,44,48)+dor(721,506,'#132a55'),'malt')
+ +`<path d="M0 510C260 496 480 516 760 514S1240 504 1440 510V560H0Z" fill="#fff"/><path d="M0 536C300 524 700 542 1440 530" fill="none" stroke="#bfd8f3" stroke-width="5"/><g><path d="M1010 532h92M1016 522h92M1008 512h92" stroke="#f2b75f" stroke-width="9"/><path d="M1010 536h92M1016 526h92" stroke="#c98534" stroke-width="2"/></g>`;
+$('j1').innerHTML=defs+`<rect width="700" height="560" fill="#a9d3f8"/><g transform="translate(-380 -26) scale(1.05)">${fjell}</g><path d="M0 380H700V560H0Z" fill="#dcebfa"/>`+lang(330,492,270,150,78,'#2f6db8',vindu(372,376,84,72,1)+vindu(500,376,60,72))+hus(110,500,250,214,132,'#1f5fbf',vindu(146,344,64,76)+vindu(262,344,64,76,1)+vindu(208,216,56,60,1)+dor(212,490,'#f2b75f'))+`<path d="M0 494C200 482 480 500 700 488V560H0Z" fill="#fff"/>`;
+let fl='';for(let x=0;x<440;x+=44)for(let y=0;y<176;y+=44)fl+=`<rect x="${x+1}" y="${y+1}" width="42" height="42" fill="${(x/44*3+y/44*5)%7<2?'#8dbdf0':(x/44+y/44)%3?'#b9d8f7':'#a5cbf3'}"/>`;
+$('j2').innerHTML=defs+`<rect width="440" height="240" fill="#e8f3ff"/>${fl}<path d="M0 176H440V240H0Z" fill="#3c5f94"/><path d="M0 206H440M60 176L30 240M150 176L136 240M240 176L244 240M330 176L352 240" stroke="#6c8dbd" stroke-width="2"/><rect x="62" y="22" width="116" height="78" rx="4" fill="#fff"/><rect x="69" y="29" width="102" height="64" fill="url(#glass)"/><path d="M88 93L132 29h20L108 93Z" fill="#fff" opacity=".5"/><rect x="46" y="128" width="148" height="66" fill="#f2b75f"/><path d="M46 160H194M120 128V194" stroke="#c98534" stroke-width="3"/><path d="M40 114H200V126Q200 130 194 130H46Q40 130 40 126Z" fill="#fff"/><path d="M120 114V98q0-8 14-8" fill="none" stroke="#5f7ba6" stroke-width="6"/><path d="M292 16H420V210H292Z" fill="#fff" opacity=".3"/><path d="M292 10V214" stroke="#fff" stroke-width="6"/><path d="M398 40V122M398 44H356" stroke="#33507f" stroke-width="5" fill="none"/><path d="M338 44h36l6 10h-48Z" fill="#33507f"/><path d="M344 64v30M356 64v44M368 64v30" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"/>`;
+let dk='';for(let k=0;k<13;k++)dk+=`<path d="M${220+(k-6.5)*24} 150L${220+(k-6.5)*62} 240H${220+(k-5.5)*62}L${220+(k-5.5)*24} 150Z" fill="${k%2?'#f2b75f':'#e6a64c'}"/>`;
+$('j3').innerHTML=defs+`<rect width="440" height="240" fill="#a9d3f8"/><g transform="translate(-300 -46) scale(.62)">${fjell}</g><rect y="122" width="440" height="40" fill="url(#vann)"/><rect y="150" width="440" height="90" fill="#dc9a45"/>${dk}<path d="M0 96H440" stroke="#fff" stroke-width="9"/><path d="${Array.from({length:23},(_,k)=>`M${k*20} 98V152`).join('')}" stroke="#fff" stroke-width="5"/><path d="M0 152H440" stroke="#c98534" stroke-width="5"/><rect x="0" y="0" width="92" height="240" fill="#1f5fbf"/><rect width="92" height="240" fill="url(#bord)"/><rect x="84" width="9" height="240" fill="#fff"/><path d="M286 176h72l10 12h-92Z" fill="#fff"/><path d="M290 188l-8 34M354 188l8 34" stroke="#fff" stroke-width="6"/>`;
+
+/* ---------- maling ---------- */
+const F=[['Sundblå','#1f5fbf'],['Midnattsblå','#133a80'],['Bølgeblå','#1b6a8c'],['Kornblå','#4358b8'],['Isfjellblå','#2f74a8']];
+$('farger').innerHTML=F.map((f,i)=>`<label><input type="radio" name="farge" id="farge${i}" value="${i}" aria-label="${f[0]}"${i?'':' checked'}><span style="background:${f[1]}"></span></label>`).join('');
+const mal=i=>{document.documentElement.style.setProperty('--maling',F[i][1]);$('fargenavn').textContent=F[i][0]};
+$('farger').onchange=e=>mal(+e.target.value);
+
+/* ---------- forespørsel ---------- */
+const T=[['Tilbygg','et tilbygg'],['Terrasse','en terrasse'],['Bad','et bad'],['Restaurering','å restaurere et hus'],['Noe annet','en snekkerjobb']];
+$('typer').innerHTML=T.map((t,i)=>`<label><input type="radio" name="type" id="type${i}" value="${i}"${i===1?' checked':''}><span>${t[0]}</span></label>`).join('');
+const valgt=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+const skriv=()=>{const s=$('sted').value.trim(),m=$('mer').value.trim();$('melding').textContent=`Hei! Vi trenger hjelp med ${T[valgt('type')][1]}${s?`. Jobben er i ${s}`:''}. ${$('naar').value}${m?`\n\n${m}`:''}\n\nKan dere komme på befaring?`};
+$('skjema').oninput=skriv;$('skjema').onsubmit=e=>e.preventDefault();
+$('kopi').onclick=async()=>{const b=$('kopi');try{await navigator.clipboard.writeText($('melding').textContent);b.textContent='Kopiert'}catch{getSelection().selectAllChildren($('melding'));b.textContent='Marker og kopier'}setTimeout(()=>b.textContent='Kopier meldingen',2200)};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({f:valgt('farge'),t:valgt('type'),s:$('sted').value,n:$('naar').value,m:$('mer').value}));
+const start=d=>{if(d&&d.t!=null){$('farge'+d.f).checked=true;mal(d.f);$('type'+d.t).checked=true;$('sted').value=d.s;$('naar').value=d.n;$('mer').value=d.m}skriv()};
+hot?.ready?hot.ready(start):start();
+}
+</script>
+</body>
+</html>
